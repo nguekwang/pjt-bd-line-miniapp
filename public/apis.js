@@ -64,8 +64,8 @@
     ] },
 
     { title: "画面・URL", items: [
-      { name: "liff.openWindow", desc: "LINE内ブラウザで開く", run: function () { liff.openWindow({ url: "https://developers.line.biz/ja/docs/line-mini-app/", external: false }); return "開きました"; } },
-      { name: "liff.openWindow external", desc: "外部ブラウザで開く", run: function () { liff.openWindow({ url: "https://developers.line.biz/ja/docs/line-mini-app/", external: true }); return "開きました"; } },
+      { name: "liff.openWindow", desc: "LINE内ブラウザで開く", run: function () { liff.openWindow({ url: "https://developers.line.biz/ja/docs/line-mini-app/develop/develop-overview/", external: false }); return "開きました"; } },
+      { name: "liff.openWindow external", desc: "外部ブラウザで開く", run: function () { liff.openWindow({ url: "https://developers.line.biz/ja/docs/line-mini-app/develop/develop-overview/", external: true }); return "開きました"; } },
       { name: "liff.permanentLink.createUrl", desc: "今のページの共有URL", run: function () { return liff.permanentLink.createUrl(); } },
       { name: "liff.permanentLink.createUrlBy", desc: "指定ページの共有URL", run: function () { return liff.permanentLink.createUrlBy(self() + "#stamp"); } },
       { name: "liff.permanentLink.setExtraQueryParam", desc: "共有URLに値を足す", run: function () {
