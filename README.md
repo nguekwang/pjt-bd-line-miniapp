@@ -1,12 +1,27 @@
 # LINEミニアプリ試作
 
-LIFF SDK を読み込んで初期化し、動作環境とプロフィールを表示するだけの最小構成です。
+会員証・スタンプカード・お知らせと、LIFF API を1つずつ試せるページを持つミニアプリの試作です。
 ビルドは不要で、`public/` の静的ファイルをそのまま公開します。
+
+## ページ
+
+- 会員証: LINEの名前・アイコン、会員番号、QRコード、友だちに紹介
+- スタンプ: 1日1個、10個でクーポン。店頭QR(中身 `MINIAPP-STAMP`)の読み取りでも押せる
+- お知らせ: `public/data.js` の固定データ
+- API: LIFF API(@line/liff 2.32.0 の全モジュール)を1つずつ呼んで結果を表示
+
+スタンプとクーポンはその端末の中だけに保存します(サーバーなし)。
+Messaging API(プッシュ送信・リッチメニュー・Webhook)はサーバーとチャネルの秘密情報が要るため、この構成には入れていません。
+
+`?demo=1` を付けると、LINEなしでお試し表示になります。
 
 ## 構成
 
 - `public/index.html` 画面
-- `public/app.js` LIFF の初期化と表示
+- `public/app.js` LIFF の初期化と各ページ
+- `public/apis.js` API一覧ページの中身
+- `public/data.js` お知らせ
+- `public/vendor/qrcode.js` QRコード生成(qrcode-generator 1.4.4, MIT)
 - `public/config.js` LIFF ID の設定
 - `public/style.css` 見た目
 - `.github/workflows/pages.yml` main に入ると GitHub Pages へ公開

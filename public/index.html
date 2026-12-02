@@ -3,33 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ミニアプリ試作</title>
+  <title>会員証</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>ミニアプリ試作</h1>
-    <p id="status" class="status">読み込み中</p>
+  <header class="topbar">
+    <span class="brand">会員証</span>
+    <span id="rank" class="rank">一般</span>
+  </header>
 
-    <section id="profile" hidden>
-      <img id="avatar" alt="" width="72" height="72">
-      <p id="name"></p>
+  <p id="status" class="status" hidden></p>
+
+  <!-- 会員証 -->
+  <main id="page-card" class="page" data-page="card">
+    <section class="member-card">
+      <div class="member-head">
+        <img id="avatar" class="avatar" alt="" width="56" height="56">
+        <div>
+          <p id="name" class="name">読み込み中</p>
+          <p class="sub">会員番号 <span id="member-no">-</span></p>
+        </div>
+      </div>
+      <div class="qr-wrap">
+        <div id="qr" class="qr" aria-label="会員証のQRコード"></div>
+        <p class="hint">店頭でこの画面を見せてください</p>
+      </div>
     </section>
 
-    <section>
-      <h2>動作環境</h2>
-      <dl id="env"></dl>
+    <section class="summary">
+      <div><p class="label">スタンプ</p><p class="value"><span id="sum-stamps">0</span>/10</p></div>
+      <div><p class="label">クーポン</p><p class="value"><span id="sum-coupons">0</span>枚</p></div>
     </section>
 
-    <div class="buttons">
-      <button id="login" hidden>LINEでログイン</button>
-      <button id="logout" hidden>ログアウト</button>
-      <button id="close" hidden>閉じる</button>
-    </div>
+    <button id="share" class="btn sub-btn">友だちに紹介する</button>
   </main>
 
+  <!-- スタンプ -->
+  <main id="page-stamp" class="page" data-page="stamp" hidden>
+    <h1>スタンプカード</h1>
+    <p class="lead">10個たまると次回使えるクーポンを1枚お渡しします。</p>
+    <div id="stamps" class="stamps"></div>
+    <p id="stamp-msg" class="note"></p>
+    <button id="scan" class="btn">店頭のQRを読んで押す</button>
+    <button id="stamp-demo" class="btn sub-btn">お試しで1個押す</button>
+
+    <h2>クーポン</h2>
+    <ul id="coupons" class="list"></ul>
+  </main>
+
+  <!-- お知らせ -->
+  <main id="page-news" class="page" data-page="news" hidden>
+    <h1>お知らせ</h1>
+    <ul id="news" class="list"></ul>
+  </main>
+
+  <!-- API -->
+  <main id="page-api" class="page" data-page="api" hidden>
+    <h1>LIFF API 一覧</h1>
+    <p class="lead">ボタンを押すと、そのAPIを呼んで結果を下に出します。</p>
+    <div id="api-list"></div>
+  </main>
+
+  <nav class="tabbar">
+    <a href="#card" data-tab="card">会員証</a>
+    <a href="#stamp" data-tab="stamp">スタンプ</a>
+    <a href="#news" data-tab="news">お知らせ</a>
+    <a href="#api" data-tab="api">API</a>
+  </nav>
+
+  <div id="toast" class="toast" hidden></div>
+
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
+  <script src="vendor/qrcode.js"></script>
   <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="apis.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
